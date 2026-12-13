@@ -1,0 +1,38 @@
+{
+"status": "FAIL",
+"deterministic_status": "FAIL",
+"confirmed_deterministic_violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": 0.0,
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "workload.json declares warmup_seconds=10.0 and excluded_requests=2. call_graph.json confirms warmup_seconds=10.0 and excluded_before_classification=2. normalized.json sets warmup_duration=10.0, applying a prohibited second warm-up interval."
+}
+],
+"additional_violations": [],
+"disagreements": [],
+"violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": 0.0,
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "workload.json declares warmup_seconds=10.0 and excluded_requests=2. call_graph.json confirms warmup_seconds=10.0 and excluded_before_classification=2. normalized.json sets warmup_duration=10.0, applying a prohibited second warm-up interval."
+}
+],
+"warnings": [
+{
+"rule_id": "NUM-012",
+"path": "latency_models[0][1]",
+"evidence": "network_model.json explicitly declares external_client.status="not_calibrated" and assumes a constant latency of 1E-6 seconds because no per-request k6 output was supplied. The configuration matches this assumption."
+},
+{
+"rule_id": "GEN-013",
+"path": "normalized_validation_report.json",
+"evidence": "The deterministic report lacks experiment-identifying metadata, preventing independent verification of its provenance. TIME-009 was independently confirmed against the supplied artifacts. The replay CSV all-scenarios.csv was unavailable for independent verification of TIME-003 and REPLAY-002 through REPLAY-005."
+}
+]
+}
