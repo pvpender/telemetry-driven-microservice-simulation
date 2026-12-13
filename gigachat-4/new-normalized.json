@@ -1,0 +1,2303 @@
+{
+  "constraints": null,
+  "customers": {
+    "1": {
+      "location_id": 0
+    }
+  },
+  "custom_stats": [],
+  "stats_print_interval": 1,
+  "data_centers": null,
+  "federation": null,
+  "clusters": {
+    "mec_cluster": {
+      "name": "mec_cluster",
+      "location_id": 1,
+      "type": "mec",
+      "tier": "local",
+      "node_number": 2,
+      "node_resources_cpu": 3000,
+      "node_resources_memory": 4300
+    }
+  },
+  "node": null,
+  "replica_sets": {
+    "webui_rs": {
+      "name": "webui_rs",
+      "selector": "webui",
+      "replicas": 1
+    },
+    "auth_rs": {
+      "name": "auth_rs",
+      "selector": "auth",
+      "replicas": 1
+    },
+    "image_rs": {
+      "name": "image_rs",
+      "selector": "image",
+      "replicas": 1
+    },
+    "persistence_rs": {
+      "name": "persistence_rs",
+      "selector": "persistence",
+      "replicas": 1
+    },
+    "recommender_rs": {
+      "name": "recommender_rs",
+      "selector": "recommender",
+      "replicas": 1
+    }
+  },
+  "horizontal_pod_autoscalers": null,
+  "services": {
+    "webui": {
+      "serviceName": "webui",
+      "selector": "webui"
+    },
+    "auth": {
+      "serviceName": "auth",
+      "selector": "auth"
+    },
+    "image": {
+      "serviceName": "image",
+      "selector": "image"
+    },
+    "persistence": {
+      "serviceName": "persistence",
+      "selector": "persistence"
+    },
+    "recommender": {
+      "serviceName": "recommender",
+      "selector": "recommender"
+    }
+  },
+  "duration": 702.8257824890001,
+  "evaluation": {
+    "cluster_hourly_cost": [
+      {
+        "cluster": "mec_cluster",
+        "fixed_cpu_hourly_cost": 0,
+        "fixed_memory_hourly_cost": 0
+      }
+    ]
+  },
+  "kpi_customization": {},
+  "latency_models": [
+    [
+      {
+        "distribution": "constant",
+        "args": {
+          "value": 0.000001
+        }
+      },
+      {
+        "distribution": "constant",
+        "args": {
+          "value": 0.000001
+        }
+      }
+    ],
+    [
+      {
+        "distribution": "mixture",
+        "args": [
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.00026654604092744404,
+              "sd": 0.000013327302046372202,
+              "seed": 12346
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.00032411938553774625,
+              "sd": 0.000015873251465633495,
+              "seed": 12347
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0003834230373179983,
+              "sd": 0.00001850481027024555,
+              "seed": 12348
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.0499951057165231,
+            "args": {
+              "mean": 0.00044874914837249145,
+              "sd": 0.000018799255971957017,
+              "seed": 12349
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0005116151237611647,
+              "sd": 0.00001712584506979408,
+              "seed": 12350
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0005668734718585587,
+              "sd": 0.000015293467819454793,
+              "seed": 12351
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.0499951057165231,
+            "args": {
+              "mean": 0.0006681198981889378,
+              "sd": 0.000014866882463351992,
+              "seed": 12353
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0007209550411109752,
+              "sd": 0.00001571287768094556,
+              "seed": 12354
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0007788320699253639,
+              "sd": 0.000017577595408314684,
+              "seed": 12355
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0008421569026673193,
+              "sd": 0.00001911764213154131,
+              "seed": 12356
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.0499951057165231,
+            "args": {
+              "mean": 0.0009117796993392069,
+              "sd": 0.000020775098300643596,
+              "seed": 12357
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.000988200339287899,
+              "sd": 0.000023796108479582817,
+              "seed": 12358
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0010782918381255354,
+              "sd": 0.000028073108118412847,
+              "seed": 12359
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0011880696817570047,
+              "sd": 0.00003562751240095304,
+              "seed": 12360
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.0499951057165231,
+            "args": {
+              "mean": 0.0013356315398923152,
+              "sd": 0.00005039684730291285,
+              "seed": 12361
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0015690369676373422,
+              "sd": 0.00007845184838186712,
+              "seed": 12362
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.002070990862902239,
+              "sd": 0.00010354954314511194,
+              "seed": 12363
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.050001223570869224,
+            "args": {
+              "mean": 0.0037861547352869202,
+              "sd": 0.000189307736764346,
+              "seed": 12364
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.02499755285826155,
+            "args": {
+              "mean": 0.008163552917645618,
+              "sd": 0.00040817764588228095,
+              "seed": 12365
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.01500097885669538,
+            "args": {
+              "mean": 0.016732863751835237,
+              "sd": 0.0008366431875917619,
+              "seed": 12366
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.004998287000783085,
+            "args": {
+              "mean": 0.028854754624235007,
+              "sd": 0.0014427377312117504,
+              "seed": 12367
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.004001076742364918,
+            "args": {
+              "mean": 0.0466675280764526,
+              "sd": 0.00233337640382263,
+              "seed": 12368
+            }
+          },
+          {
+            "distribution": "gaussian",
+            "weight": 0.0010033281127642913,
+            "args": {
+              "mean": 0.12322284011890244,
+              "sd": 0.0061611420059451225,
+              "seed": 12369
+            }
+          }
+        ]
+      }
+    ]
+  ],
+  "request_generation": {
+    "filename": "/home/nic/MagDiss/all-scenarios.csv"
+  },
+  "request_gen": null,
+  "microservice_types": {
+    "webui": {
+      "service_time_distribution": {
+        "mec": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00027346840355329947,
+                "sd": 0.000013673420177664973,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0003463549297205758,
+                "sd": 0.00001731774648602879,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00043016161590524535,
+                "sd": 0.000021508080795262267,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0005652027730736665,
+                "sd": 0.000028260138653683326,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0006744791438240271,
+                "sd": 0.000025624807621968634,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0007610826977138018,
+                "sd": 0.00002481328148738008,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0008480942047377328,
+                "sd": 0.00002518049219844032,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0009516390491109228,
+                "sd": 0.0000356474561696332,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.001112667442470389,
+                "sd": 0.00005563337212351945,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0013719283776460628,
+                "sd": 0.00006859641888230314,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00163090569035533,
+                "sd": 0.00006934429734615557,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0018658967417442848,
+                "sd": 0.00006764249998747575,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0021057371582064296,
+                "sd": 0.00007690541395613387,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0023915435402201523,
+                "sd": 0.00009088087618868158,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0027496925752961083,
+                "sd": 0.0001117420811281274,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0031664512870448773,
+                "sd": 0.00012914038049113515,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0037226803155668356,
+                "sd": 0.00018613401577834179,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.004679136072819645,
+                "sd": 0.00023395680364098225,
+                "seed": 12368
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.007422668450930627,
+                "sd": 0.00037113342254653135,
+                "seed": 12369
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.02500952139139266,
+              "args": {
+                "mean": 0.017388097512690357,
+                "sd": 0.0008694048756345179,
+                "seed": 12370
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014980322457788499,
+              "args": {
+                "mean": 0.043763321607344634,
+                "sd": 0.0021881660803672316,
+                "seed": 12371
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004993440819262833,
+              "args": {
+                "mean": 0.10219917113559321,
+                "sd": 0.00510995855677966,
+                "seed": 12372
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004020143032457365,
+              "args": {
+                "mean": 0.7140086717578948,
+                "sd": 0.035700433587894743,
+                "seed": 12373
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.001015615081883966,
+              "args": {
+                "mean": 5.3307952815,
+                "sd": 0.266539764075,
+                "seed": 12374
+              }
+            }
+          ]
+        },
+        "cloud": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00027346840355329947,
+                "sd": 0.000013673420177664973,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0003463549297205758,
+                "sd": 0.00001731774648602879,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00043016161590524535,
+                "sd": 0.000021508080795262267,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0005652027730736665,
+                "sd": 0.000028260138653683326,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0006744791438240271,
+                "sd": 0.000025624807621968634,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0007610826977138018,
+                "sd": 0.00002481328148738008,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0008480942047377328,
+                "sd": 0.00002518049219844032,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0009516390491109228,
+                "sd": 0.0000356474561696332,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.001112667442470389,
+                "sd": 0.00005563337212351945,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0013719283776460628,
+                "sd": 0.00006859641888230314,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.00163090569035533,
+                "sd": 0.00006934429734615557,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0018658967417442848,
+                "sd": 0.00006764249998747575,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0021057371582064296,
+                "sd": 0.00007690541395613387,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0023915435402201523,
+                "sd": 0.00009088087618868158,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0027496925752961083,
+                "sd": 0.0001117420811281274,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.0031664512870448773,
+                "sd": 0.00012914038049113515,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.0037226803155668356,
+                "sd": 0.00018613401577834179,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049976725487706826,
+              "args": {
+                "mean": 0.004679136072819645,
+                "sd": 0.00023395680364098225,
+                "seed": 12368
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001904278278532,
+              "args": {
+                "mean": 0.007422668450930627,
+                "sd": 0.00037113342254653135,
+                "seed": 12369
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.02500952139139266,
+              "args": {
+                "mean": 0.017388097512690357,
+                "sd": 0.0008694048756345179,
+                "seed": 12370
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014980322457788499,
+              "args": {
+                "mean": 0.043763321607344634,
+                "sd": 0.0021881660803672316,
+                "seed": 12371
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004993440819262833,
+              "args": {
+                "mean": 0.10219917113559321,
+                "sd": 0.00510995855677966,
+                "seed": 12372
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004020143032457365,
+              "args": {
+                "mean": 0.7140086717578948,
+                "sd": 0.035700433587894743,
+                "seed": 12373
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.001015615081883966,
+              "args": {
+                "mean": 5.3307952815,
+                "sd": 0.266539764075,
+                "seed": 12374
+              }
+            }
+          ]
+        }
+      },
+      "resources_requirements_cpu": 1500,
+      "resources_requirements_memory": 2150,
+      "node_affinity": "local",
+      "rps": 100,
+      "max_processes": 20
+    },
+    "auth": {
+      "service_time_distribution": {
+        "mec": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.000009103421221864952,
+                "sd": 0.0000004551710610932476,
+                "seed": 12345
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.000022353678197908288,
+                "sd": 0.0000011176839098954145,
+                "seed": 12346
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00003605038102893891,
+                "sd": 0.0000018025190514469457,
+                "seed": 12347
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00009425454867256636,
+                "sd": 0.000004712727433628318,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00023988162429605794,
+                "sd": 0.000011994081214802897,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00027117799919614146,
+                "sd": 0.000006742216432571176,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0002925733499597748,
+                "sd": 0.000005424433358469125,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00031163802413515686,
+                "sd": 0.000005452615098033388,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.0003303015763665595,
+                "sd": 0.0000053551461411170855,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04994370275052276,
+              "args": {
+                "mean": 0.0003490915096618358,
+                "sd": 0.000005228323071232805,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.000367764766881029,
+                "sd": 0.000005538492434667666,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00038756537459807075,
+                "sd": 0.000006063214953065064,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0004105289605792438,
+                "sd": 0.00000758475150213969,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0004391426331456154,
+                "sd": 0.000008886523668616634,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00047681646704180066,
+                "sd": 0.000013177845408695353,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0005376745623491552,
+                "sd": 0.000022532531304490987,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0006509478157683025,
+                "sd": 0.00003254739078841513,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.0009008736237942122,
+                "sd": 0.00004504368118971061,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.002443593481898632,
+                "sd": 0.0001221796740949316,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.02501206369631655,
+              "args": {
+                "mean": 0.0049708490401929265,
+                "sd": 0.00018552108591857785,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014999195753578897,
+              "args": {
+                "mean": 0.006067148857908847,
+                "sd": 0.00030335744289544236,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004986327810841242,
+              "args": {
+                "mean": 0.008652299596774195,
+                "sd": 0.00043261497983870974,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.00402123210551713,
+              "args": {
+                "mean": 0.01320702664,
+                "sd": 0.000660351332,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0010053080263792826,
+              "args": {
+                "mean": 0.08564251151999999,
+                "sd": 0.004282125576,
+                "seed": 12368
+              }
+            }
+          ]
+        },
+        "cloud": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.000009103421221864952,
+                "sd": 0.0000004551710610932476,
+                "seed": 12345
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.000022353678197908288,
+                "sd": 0.0000011176839098954145,
+                "seed": 12346
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00003605038102893891,
+                "sd": 0.0000018025190514469457,
+                "seed": 12347
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00009425454867256636,
+                "sd": 0.000004712727433628318,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00023988162429605794,
+                "sd": 0.000011994081214802897,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00027117799919614146,
+                "sd": 0.000006742216432571176,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0002925733499597748,
+                "sd": 0.000005424433358469125,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.00031163802413515686,
+                "sd": 0.000005452615098033388,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.0003303015763665595,
+                "sd": 0.0000053551461411170855,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04994370275052276,
+              "args": {
+                "mean": 0.0003490915096618358,
+                "sd": 0.000005228323071232805,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.000367764766881029,
+                "sd": 0.000005538492434667666,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00038756537459807075,
+                "sd": 0.000006063214953065064,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0004105289605792438,
+                "sd": 0.00000758475150213969,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0004391426331456154,
+                "sd": 0.000008886523668616634,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.00047681646704180066,
+                "sd": 0.000013177845408695353,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0005376745623491552,
+                "sd": 0.000022532531304490987,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.0006509478157683025,
+                "sd": 0.00003254739078841513,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0500241273926331,
+              "args": {
+                "mean": 0.0009008736237942122,
+                "sd": 0.00004504368118971061,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049983915071577935,
+              "args": {
+                "mean": 0.002443593481898632,
+                "sd": 0.0001221796740949316,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.02501206369631655,
+              "args": {
+                "mean": 0.0049708490401929265,
+                "sd": 0.00018552108591857785,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014999195753578897,
+              "args": {
+                "mean": 0.006067148857908847,
+                "sd": 0.00030335744289544236,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.004986327810841242,
+              "args": {
+                "mean": 0.008652299596774195,
+                "sd": 0.00043261497983870974,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.00402123210551713,
+              "args": {
+                "mean": 0.01320702664,
+                "sd": 0.000660351332,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0010053080263792826,
+              "args": {
+                "mean": 0.08564251151999999,
+                "sd": 0.004282125576,
+                "seed": 12368
+              }
+            }
+          ]
+        }
+      },
+      "resources_requirements_cpu": 1500,
+      "resources_requirements_memory": 2150,
+      "node_affinity": "local",
+      "rps": 100,
+      "max_processes": 19
+    },
+    "image": {
+      "service_time_distribution": {
+        "mec": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00010105902537722908,
+                "sd": 0.000005052951268861454,
+                "seed": 12347
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0001250351502057613,
+                "sd": 0.000003925154215217626,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04990910026412376,
+              "args": {
+                "mean": 0.00013726672302405497,
+                "sd": 0.000003175950529510182,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05008060919973931,
+              "args": {
+                "mean": 0.00014788398219178084,
+                "sd": 0.0000031268972697067145,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04994340205124687,
+              "args": {
+                "mean": 0.00015847997458791208,
+                "sd": 0.0000030547934951675475,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050046307412616196,
+              "args": {
+                "mean": 0.00016873655654557919,
+                "sd": 0.000003033284180080188,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00018007396639231824,
+                "sd": 0.00000345299232703033,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.00019286361221688397,
+                "sd": 0.000003949388854131873,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.000207167452299245,
+                "sd": 0.000004364320771135684,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00022373624965706449,
+                "sd": 0.000005412518368427305,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00024551239780521263,
+                "sd": 0.000007273487524310824,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00027620203635116597,
+                "sd": 0.000010098672943997004,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.00031555852436513385,
+                "sd": 0.000012920287426054025,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0003649667976680385,
+                "sd": 0.000016049386106043823,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.0004263711887439945,
+                "sd": 0.000019025401857484512,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0005058008237311386,
+                "sd": 0.00002529004118655693,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0006284345027434842,
+                "sd": 0.00003142172513717421,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.000947369758407687,
+                "sd": 0.00004736848792038435,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0017606169794238682,
+                "sd": 0.0000880308489711934,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.025006002812746543,
+              "args": {
+                "mean": 0.0031446819451303155,
+                "sd": 0.00015723409725651577,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014989880972798682,
+              "args": {
+                "mean": 0.0069115935057208235,
+                "sd": 0.00034557967528604116,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.00500806091997393,
+              "args": {
+                "mean": 0.016693187678082193,
+                "sd": 0.0008346593839041096,
+                "seed": 12368
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.003979007306280658,
+              "args": {
+                "mean": 0.0685771825862069,
+                "sd": 0.0034288591293103452,
+                "seed": 12369
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0010290536136932733,
+              "args": {
+                "mean": 0.6834738494000001,
+                "sd": 0.03417369247,
+                "seed": 12370
+              }
+            }
+          ]
+        },
+        "cloud": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00010105902537722908,
+                "sd": 0.000005052951268861454,
+                "seed": 12347
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0001250351502057613,
+                "sd": 0.000003925154215217626,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04990910026412376,
+              "args": {
+                "mean": 0.00013726672302405497,
+                "sd": 0.000003175950529510182,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05008060919973931,
+              "args": {
+                "mean": 0.00014788398219178084,
+                "sd": 0.0000031268972697067145,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.04994340205124687,
+              "args": {
+                "mean": 0.00015847997458791208,
+                "sd": 0.0000030547934951675475,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050046307412616196,
+              "args": {
+                "mean": 0.00016873655654557919,
+                "sd": 0.000003033284180080188,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00018007396639231824,
+                "sd": 0.00000345299232703033,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.00019286361221688397,
+                "sd": 0.000003949388854131873,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.000207167452299245,
+                "sd": 0.000004364320771135684,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00022373624965706449,
+                "sd": 0.000005412518368427305,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00024551239780521263,
+                "sd": 0.000007273487524310824,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.00027620203635116597,
+                "sd": 0.000010098672943997004,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.00031555852436513385,
+                "sd": 0.000012920287426054025,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0003649667976680385,
+                "sd": 0.000016049386106043823,
+                "seed": 12360
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.0004263711887439945,
+                "sd": 0.000019025401857484512,
+                "seed": 12361
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0005058008237311386,
+                "sd": 0.00002529004118655693,
+                "seed": 12362
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0006284345027434842,
+                "sd": 0.00003142172513717421,
+                "seed": 12363
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049977703838369976,
+              "args": {
+                "mean": 0.000947369758407687,
+                "sd": 0.00004736848792038435,
+                "seed": 12364
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050012005625493086,
+              "args": {
+                "mean": 0.0017606169794238682,
+                "sd": 0.0000880308489711934,
+                "seed": 12365
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.025006002812746543,
+              "args": {
+                "mean": 0.0031446819451303155,
+                "sd": 0.00015723409725651577,
+                "seed": 12366
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.014989880972798682,
+              "args": {
+                "mean": 0.0069115935057208235,
+                "sd": 0.00034557967528604116,
+                "seed": 12367
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.00500806091997393,
+              "args": {
+                "mean": 0.016693187678082193,
+                "sd": 0.0008346593839041096,
+                "seed": 12368
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.003979007306280658,
+              "args": {
+                "mean": 0.0685771825862069,
+                "sd": 0.0034288591293103452,
+                "seed": 12369
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.0010290536136932733,
+              "args": {
+                "mean": 0.6834738494000001,
+                "sd": 0.03417369247,
+                "seed": 12370
+              }
+            }
+          ]
+        }
+      },
+      "resources_requirements_cpu": 1500,
+      "resources_requirements_memory": 2150,
+      "node_affinity": "local",
+      "rps": 100,
+      "max_processes": 10
+    },
+    "persistence": {
+      "service_time_distribution": {
+        "mec": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.00003765448701543094,
+                "sd": 0.000001882724350771547,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050010344373601155,
+              "args": {
+                "mean": 0.000047822209665287706,
+                "sd": 0.000002391110483264385,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001974834960221,
+              "args": {
+                "mean": 0.00005726973040045121,
+                "sd": 0.000002742964180424524,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050000940397600106,
+              "args": {
+                "mean": 0.00006682414914425429,
+                "sd": 0.0000027638062764026905,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050000940397600106,
+              "args": {
+                "mean": 0.00007664799473387249,
+                "sd": 0.000002793920016946971,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049982132445598,
+              "args": {
+                "mean": 0.00008604338344308561,
+                "sd": 0.0000028353069247248784,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050010344373601155,
+              "args": {
+                "mean": 0.00009585634166980067,
+                "sd": 0.0000027813922200031703,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.00010568703274369589,
+                "sd": 0.0000028865194929005296,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05002915232560327,
+              "args": {
+                "mean": 0.00011624120357142857,
+                "sd": 0.00000322069412866245,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.0001278357935641701,
+                "sd": 0.0000034939693586109606,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05002915232560327,
+              "args": {
+                "mean": 0.00014096518853383457,
+                "sd": 0.000004167835145219358,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049982132445598,
+              "args": {
+                "mean": 0.00015748757046095955,
+                "sd": 0.000005580217914234263,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001974834960221,
+              "args": {
+                "mean": 0.00018344992686595226,
+                "sd": 0.000009172496343297613,
+                "seed": 12360
+              }
+            }
+          ]
+        },
+        "cloud": {
+          "distribution": "mixture",
+          "args": [
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.00003765448701543094,
+                "sd": 0.000001882724350771547,
+                "seed": 12348
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050010344373601155,
+              "args": {
+                "mean": 0.000047822209665287706,
+                "sd": 0.000002391110483264385,
+                "seed": 12349
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001974834960221,
+              "args": {
+                "mean": 0.00005726973040045121,
+                "sd": 0.000002742964180424524,
+                "seed": 12350
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050000940397600106,
+              "args": {
+                "mean": 0.00006682414914425429,
+                "sd": 0.0000027638062764026905,
+                "seed": 12351
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050000940397600106,
+              "args": {
+                "mean": 0.00007664799473387249,
+                "sd": 0.000002793920016946971,
+                "seed": 12352
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049982132445598,
+              "args": {
+                "mean": 0.00008604338344308561,
+                "sd": 0.0000028353069247248784,
+                "seed": 12353
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.050010344373601155,
+              "args": {
+                "mean": 0.00009585634166980067,
+                "sd": 0.0000027813922200031703,
+                "seed": 12354
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.00010568703274369589,
+                "sd": 0.0000028865194929005296,
+                "seed": 12355
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05002915232560327,
+              "args": {
+                "mean": 0.00011624120357142857,
+                "sd": 0.00000322069412866245,
+                "seed": 12356
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049972728469596946,
+              "args": {
+                "mean": 0.0001278357935641701,
+                "sd": 0.0000034939693586109606,
+                "seed": 12357
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05002915232560327,
+              "args": {
+                "mean": 0.00014096518853383457,
+                "sd": 0.000004167835145219358,
+                "seed": 12358
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.049982132445598,
+              "args": {
+                "mean": 0.00015748757046095955,
+                "sd": 0.000005580217914234263,
+                "seed": 12359
+              }
+            },
+            {
+              "distribution": "gaussian",
+              "weight": 0.05001974834960221,
+              "args": {
+                "mean": 0.00018344992686595226,
+                "sd": 0.000009172496343297613,
+                "seed": 12360
+              }
+            }
+          ]
+        }
+      },
+      "resources_requirements_cpu": 1500,
+      "resources_requirements_memory": 2150,
+      "node_affinity": "local",
+      "rps": 100,
+      "max_processes": 1
+    },
+    "recommender": {
+      "service_time_distribution": {
+        "mec": {
+          "distribution": "constant",
+          "args": {
+            "value": 0.000001
+          }
+        },
+        "cloud": {
+          "distribution": "constant",
+          "args": {
+            "value": 0.000001
+          }
+        }
+      },
+      "resources_requirements_cpu": 1500,
+      "resources_requirements_memory": 2150,
+      "node_affinity": "local",
+      "rps": 100,
+      "max_processes": 1
+    }
+  },
+  "seeds": {},
+  "start_time": 1796244851.266423,
+  "warmup_duration": 0.0,
+  "cooldown_duration": 10.0,
+  "workflow_types": {
+    "1": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence",
+              "calls": [
+                {
+                  "name": "persistence"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence",
+              "calls": [
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence",
+              "calls": [
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence",
+              "calls": [
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                },
+                {
+                  "name": "persistence"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            },
+            {
+              "name": "recommender"
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            },
+            {
+              "name": "recommender"
+            }
+          ]
+        }
+      ]
+    },
+    "9": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            },
+            {
+              "name": "recommender"
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            },
+            {
+              "name": "recommender"
+            }
+          ]
+        }
+      ]
+    },
+    "11": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "12": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "13": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            }
+          ]
+        }
+      ]
+    },
+    "14": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "15": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "16": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "17": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            },
+            {
+              "name": "recommender"
+            }
+          ]
+        }
+      ]
+    },
+    "18": {
+      "component_sequence": [
+        {
+          "name": "webui",
+          "calls": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "persistence"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "seed": 12345,
+  "policies": null
+}

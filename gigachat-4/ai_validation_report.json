@@ -1,0 +1,120 @@
+{
+  "status": "FAIL",
+  "deterministic_status": "NOT_PROVIDED",
+  "confirmed_deterministic_violations": [],
+  "additional_violations": [
+    {
+      "rule_id": "GEN-002",
+      "path": "start_time",
+      "expected": "start_time present, finite Unix timestamp equal to workload.start_time_unix (1796244851.266423)",
+      "actual": "start_time absent from the normalized config",
+      "severity": "blocker",
+      "evidence": "normalized.json top-level keys from the file read contain no start_time; workload.json start_time_unix = 1796244851.266423. TIME-001 requires a finite Unix timestamp; TIME-002 requires equality with workload.start_time_unix."
+    },
+    {
+      "rule_id": "GEN-002",
+      "path": "warmup_duration",
+      "expected": "warmup_duration present and non-negative (TIME-006)",
+      "actual": "warmup_duration absent from the normalized config",
+      "severity": "blocker",
+      "evidence": "normalized.json has no warmup_duration key; workload.warmup_seconds = 10.0 and excluded_requests = 2 show the replay was not warm-up-filtered, so TIME-009 does not force zero — the field is simply missing."
+    },
+    {
+      "rule_id": "GEN-006",
+      "path": "request_gen / request_generation",
+      "expected": "replay-based workload uses request_generation({filename: ...}); request_gen must be absent",
+      "actual": "request_gen is set (non-nil) with synthetic exponential traffic; request_generation is a phase dict keyed '1', not a filename object",
+      "severity": "blocker",
+      "evidence": "workload.replay_file = 'all-scenarios.csv' marks the workload as replay-based; CONFIGURATION.md section 5: 'if request_gen is set (non-nil), it always wins over request_generation'. GEN-006 forbids request_gen for replay."
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "request_generation.filename",
+      "expected": "basename equals workload.replay_file basename 'all-scenarios.csv'",
+      "actual": "request_generation has no filename field; it is a traffic-phase dict keyed '1'",
+      "severity": "blocker",
+      "evidence": "normalized.json request_generation = {'1': {workflow_types: 1, starting_time: '2020-05-28 00:00:00 +0000', request_distribution: {...}, num_requests: 23631, num_customers: 1}} — no filename key anywhere."
+    },
+    {
+      "rule_id": "WF-001",
+      "path": "workflow_types",
+      "expected": "workflow ID set equals workload.workflow_ids values 1..18, contiguous integers starting at 1",
+      "actual": "workflow_types absent from the normalized config",
+      "severity": "blocker",
+      "evidence": "normalized.json top-level keys (file read) do not include workflow_types; workload.workflow_ids has 18 entries (1-18). GEN-004 is also violated: a mandatory INPUT_SPEC element is missing."
+    },
+    {
+      "rule_id": "GEN-004",
+      "path": "workflow_types / start_time / warmup_duration",
+      "expected": "all mandatory INPUT_SPEC elements present unless an explicit rule permits omission",
+      "actual": "workflow_types, start_time and warmup_duration are missing",
+      "severity": "blocker",
+      "evidence": "file read of normalized.json; no rule permits omitting workflow_types for a replay workload with 18 declared workflow_ids."
+    }
+  ],
+  "disagreements": [
+    {
+      "rule_id": "TIME-002 / TIME-003 / NUM-015 / NUM-007 / WF-003 (stale deterministic report)",
+      "deterministic_finding": "normalized_validation_report.json reports 22 violations, including start_time=1590624000.0, webui/persistence max_processes=null, and WF-003 edge mismatches for workflow_types.2/.3/.4/.5/.6/.14",
+      "ai_assessment": "The deterministic report belongs to a different candidate. Its 'actual' values (start_time 1590624000, 27-component service-time mixtures for webui/persistence, max_processes=null) do not match the normalized.json read in this session (no start_time key at all; webui.max_processes=19; image.max_processes=10; webui mec service_time = constant 1e-06, not a mixture). Per GEN-013 and review_protocol.report_scope, a deterministic report applies only to the same candidate and experiment; its numeric values must be ignored here.",
+      "evidence": "The report's expected service_time for webui is a 27-component mixture; the config file's webui.mec is constant 1e-06. The report expects start_time 1796244851.266423 vs actual 1590624000 — the config has no start_time at all. Mismatched candidate -> stale report."
+    }
+  ],
+  "violations": [
+    {
+      "rule_id": "GEN-002",
+      "path": "start_time",
+      "expected": "start_time present, finite Unix timestamp equal to workload.start_time_unix",
+      "actual": "field absent",
+      "severity": "blocker",
+      "evidence": "normalized.json top-level keys from file read: no start_time; workload.json start_time_unix=1796244851.266423"
+    },
+    {
+      "rule_id": "GEN-002",
+      "path": "warmup_duration",
+      "expected": "warmup_duration present and non-negative (TIME-006)",
+      "actual": "field absent",
+      "severity": "blocker",
+      "evidence": "normalized.json has no warmup_duration key; workload.warmup_seconds=10.0"
+    },
+    {
+      "rule_id": "GEN-006",
+      "path": "request_gen",
+      "expected": "request_gen absent for replay-based workload; use request_generation({filename: ...})",
+      "actual": "request_gen present with synthetic exponential distribution; request_generation is a phase dict without filename",
+      "severity": "blocker",
+      "evidence": "workload.replay_file='all-scenarios.csv'; CONFIGURATION.md section 5: request_gen wins when set"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "request_generation.filename",
+      "expected": "basename 'all-scenarios.csv'",
+      "actual": "no filename field present",
+      "severity": "blocker",
+      "evidence": "request_generation = {'1': {...}} — no filename key"
+    },
+    {
+      "rule_id": "WF-001",
+      "path": "workflow_types",
+      "expected": "IDs 1..18 contiguous, equal to workload.workflow_ids values",
+      "actual": "workflow_types absent",
+      "severity": "blocker",
+      "evidence": "config has no workflow_types key; workload.workflow_ids has 18 entries"
+    },
+    {
+      "rule_id": "GEN-004",
+      "path": "workflow_types / start_time / warmup_duration",
+      "expected": "all mandatory INPUT_SPEC elements present",
+      "actual": "three mandatory elements missing",
+      "severity": "blocker",
+      "evidence": "file read of normalized.json"
+    }
+  ],
+  "warnings": [
+    {
+      "rule_id": "GEN-013 / review_protocol.report_scope",
+      "path": "normalized_validation_report.json",
+      "evidence": "Deterministic report is stale for this candidate (different start_time, different service_time distributions, different max_processes). Its 22 findings are not confirmed against the current file and must not be reused."
+    }
+  ]
+}

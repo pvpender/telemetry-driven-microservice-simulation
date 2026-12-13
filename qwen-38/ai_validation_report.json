@@ -1,0 +1,99 @@
+{
+  "status": "FAIL",
+  "deterministic_status": "FAIL",
+  "confirmed_deterministic_violations": [
+    {
+      "rule_id": "TIME-002",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0,
+      "severity": "blocker",
+      "evidence": "workload.json specifies start_time_unix as 1796244851.266423, but normalized.json sets start_time to 1796774400.0."
+    },
+    {
+      "rule_id": "TIME-003",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0,
+      "severity": "blocker",
+      "evidence": "start_time must equal the first Generation.Time in the replay CSV, which aligns with workload.json start_time_unix (1796244851.266423), not 1796774400.0."
+    },
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "The deterministic report indicates the replay is already filtered by warm-up, requiring warmup_duration to be 0 to avoid a forbidden second warm-up interval."
+    },
+    {
+      "rule_id": "REPLAY-001",
+      "path": "request_generation.filename",
+      "expected": "all-scenarios.csv",
+      "actual": "",
+      "severity": "blocker",
+      "evidence": "workload.json specifies replay_file as 'all-scenarios.csv', but normalized.json lacks request_generation.filename and instead incorrectly uses a synthetic request_generation object structure."
+    }
+  ],
+  "additional_violations": [
+    {
+      "rule_id": "GEN-006",
+      "path": "request_gen",
+      "expected": "request_generation({filename: ...})",
+      "actual": "request_gen object with synthetic traffic parameters",
+      "severity": "blocker",
+      "evidence": "GEN-006 explicitly requires using request_generation({filename: ...}) for replay-based workloads, not request_gen. normalized.json incorrectly populates request_gen with synthetic traffic definitions."
+    }
+  ],
+  "disagreements": [
+    {
+      "rule_id": "NUM-010, NUM-011",
+      "deterministic_finding": "Expected latency_models to have 3 rows (and 3, 2 cells respectively), but actual is 2 rows (with 2, 1 cells).",
+      "ai_assessment": "The deterministic tool incorrectly assumed 3 locations by counting 2 clusters + 1 customer. However, both clusters ('one' and 'two') in normalized.json explicitly share the same location_id: 1. Furthermore, network_model.json confirms customer_location_id: 0 and cluster_location_id: 1, and its own latency_models array has exactly 2 rows. Thus, there are only 2 unique locations, making a 2-row upper-triangular matrix correct and perfectly matching the source network_model.json.",
+      "evidence": "normalized.json clusters 'one' and 'two' both have location_id: 1. network_model.json latency_models has exactly 2 rows."
+    }
+  ],
+  "violations": [
+    {
+      "rule_id": "TIME-002",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0,
+      "severity": "blocker",
+      "evidence": "workload.json specifies start_time_unix as 1796244851.266423, but normalized.json sets start_time to 1796774400.0."
+    },
+    {
+      "rule_id": "TIME-003",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0,
+      "severity": "blocker",
+      "evidence": "start_time must equal the first Generation.Time in the replay CSV, which aligns with workload.json start_time_unix (1796244851.266423), not 1796774400.0."
+    },
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "The deterministic report indicates the replay is already filtered by warm-up, requiring warmup_duration to be 0 to avoid a forbidden second warm-up interval."
+    },
+    {
+      "rule_id": "REPLAY-001",
+      "path": "request_generation.filename",
+      "expected": "all-scenarios.csv",
+      "actual": "",
+      "severity": "blocker",
+      "evidence": "workload.json specifies replay_file as 'all-scenarios.csv', but normalized.json lacks request_generation.filename and instead incorrectly uses a synthetic request_generation object structure."
+    },
+    {
+      "rule_id": "GEN-006",
+      "path": "request_gen",
+      "expected": "request_generation({filename: ...})",
+      "actual": "request_gen object with synthetic traffic parameters",
+      "severity": "blocker",
+      "evidence": "GEN-006 explicitly requires using request_generation({filename: ...}) for replay-based workloads, not request_gen. normalized.json incorrectly populates request_gen with synthetic traffic definitions."
+    }
+  ],
+  "warnings": []
+}

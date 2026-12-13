@@ -1,0 +1,43 @@
+{
+"status": "FAIL",
+"deterministic_status": "FAIL",
+"confirmed_deterministic_violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": 0.0,
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "workload.warmup_seconds is 10.0 and workload.excluded_requests is 2. call_graph.excluded_before_classification confirms that 2 requests were excluded. The candidate sets warmup_duration to 10.0, applying a second warm-up interval."
+}
+],
+"additional_violations": [],
+"disagreements": [],
+"violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": 0.0,
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "workload.warmup_seconds is 10.0 and workload.excluded_requests is 2. call_graph.excluded_before_classification confirms that 2 requests were excluded. The candidate sets warmup_duration to 10.0, applying a second warm-up interval."
+}
+],
+"warnings": [
+{
+"rule_id": "GEN-013",
+"path": "normalized_validation_report",
+"evidence": "The report omits the source dataset, workload start time, duration and artifact identifiers needed to verify its scope. Its sole finding, TIME-009, was independently confirmed against the supplied candidate and artifacts."
+},
+{
+"rule_id": "REPLAY-002",
+"path": "request_generation.filename",
+"evidence": "The filename matches workload.replay_file, but all-scenarios.csv was not supplied. Its first timestamp (TIME-003), row count (REPLAY-002), timestamp ordering and finiteness (REPLAY-003), workflow counts and IDs (REPLAY-004), and customer IDs (REPLAY-005) could not be independently verified."
+},
+{
+"rule_id": "NUM-012",
+"path": "latency_models[0][1]",
+"evidence": "The candidate matches the declared constant external latency of 0.000001 seconds. network_model.external_client.status is "not_calibrated", and network_model.warnings records that no per-request k6 output was supplied."
+}
+]
+}

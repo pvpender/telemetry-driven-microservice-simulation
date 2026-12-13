@@ -1,0 +1,4 @@
+Validate the config against VALIDATION_RULES.
+Do not rewrite the file or suggest improvements unless a rule is violated.
+Follow the constraints specified in the file.
+The output format is defined in VALIDATION_RULES.

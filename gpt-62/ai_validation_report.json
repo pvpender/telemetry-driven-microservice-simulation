@@ -1,0 +1,68 @@
+{
+  "status": "FAIL",
+  "deterministic_status": "FAIL",
+  "confirmed_deterministic_violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0.0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "normalized(1).json specifies warmup_duration = 10.0. workload.json specifies warmup_seconds = 10.0 and excluded_requests = 2. call_graph.json specifies warmup_seconds = 10.0 and excluded_before_classification = 2. normalized_validation_report(9).json identifies the replay as already filtered by warm-up. Applying a second warm-up interval violates TIME-009."
+    }
+  ],
+  "additional_violations": [],
+  "disagreements": [],
+  "violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0.0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "The deterministic TIME-009 finding is consistent with the current candidate and generated artifacts. A second warm-up interval is forbidden."
+    }
+  ],
+  "warnings": [
+    {
+      "rule_id": "NUM-012",
+      "path": "latency_models[0][1]",
+      "evidence": "network_model.json explicitly declares that external client-to-cluster latency is assumed to be 0.000001 seconds because no per-request k6 output was supplied. The candidate correctly preserves this declared assumption."
+    },
+    {
+      "rule_id": "TIME-003",
+      "path": "start_time",
+      "evidence": "The replay CSV was not supplied. Equality with the first Generation.Time cannot be independently verified. Equality with workload.start_time_unix was verified."
+    },
+    {
+      "rule_id": "REPLAY-002",
+      "path": "replay CSV",
+      "evidence": "The replay CSV was not supplied. The expected row count of 23631 cannot be independently verified."
+    },
+    {
+      "rule_id": "REPLAY-003",
+      "path": "Generation.Time",
+      "evidence": "The replay CSV was not supplied. Timestamp finiteness and monotonicity cannot be independently verified."
+    },
+    {
+      "rule_id": "REPLAY-004",
+      "path": "Workflow.Type.ID",
+      "evidence": "The replay CSV was not supplied. Replay workflow IDs and scenario counts cannot be independently verified."
+    },
+    {
+      "rule_id": "REPLAY-005",
+      "path": "Customer.ID",
+      "evidence": "The replay CSV was not supplied. Replay customer IDs cannot be independently verified."
+    },
+    {
+      "rule_id": "GEN-013",
+      "path": "normalized_validation_report.json",
+      "evidence": "Potential stale-report limitation: the deterministic report contains no source dataset identifier, experiment timestamps or artifact fingerprints. Complete report provenance cannot be verified. No report-derived numeric model parameters were used to override the current artifacts."
+    },
+    {
+      "rule_id": "GEN-004",
+      "path": "INPUT_SPEC",
+      "evidence": "Standalone INPUT_SPEC and CONFIGURATION.md were not supplied. Validation was performed against VALIDATION_RULES and the supplied generated artifacts. Complete coverage of requirements unique to the missing documents cannot be independently established. The confirmed blocker is sufficient to reject the candidate."
+    }
+  ]
+}

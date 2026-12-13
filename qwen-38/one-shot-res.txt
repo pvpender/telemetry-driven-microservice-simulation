@@ -1,0 +1,31 @@
+====== Replica snapshot at simulation start ======
+microservice: auth, replicas: 1
+microservice: image, replicas: 1
+microservice: persistence, replicas: 1
+microservice: recommender, replicas: 1
+microservice: webui, replicas: 1
+total_replicas: 5
+==================================================
+====== Evaluating new allocation ======
+stats: received: 23221, closed: 23221
+TTR: (mean: 0.03937098950277258, variance: 0.02556879847506867, p50: 0.01600027084350586, p90: 0.08366084098815918, p95: 0.10840010643005371, p99: 0.19143414497375488, longer_than: {}) shorter_than: {}
+QTIME: (mean: 0.0, variance: 0.0)
+component_stats: {"auth" => #<KUBETWIN::ComponentStatistics:0x00007f339b492a48 @n=23283, @mean=0.005774045919310118, @m_2=3.201229166292677, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=23283, @variance=0.00013749803136726556, @q_variance=0.0>, "image" => #<KUBETWIN::ComponentStatistics:0x00007f339b492908 @n=15256, @mean=0.001352521375517109, @m_2=4.932855941435989, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=15256, @variance=0.0003233599437191733, @q_variance=0.0>, "persistence" => #<KUBETWIN::ComponentStatistics:0x00007f339b4927c8 @n=106488, @mean=0.0006138569814688963, @m_2=0.6661596197090242, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=106488, @variance=6.255783520138835e-06, @q_variance=0.0>, "recommender" => #<KUBETWIN::ComponentStatistics:0x00007f339b492688 @n=5592, @mean=0.0003966439691224308, @m_2=0.005348610901808184, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=5592, @variance=9.566465572899632e-07, @q_variance=0.0>, "webui" => #<KUBETWIN::ComponentStatistics:0x00007f339b492548 @n=23221, @mean=0.039370035828456176, @m_2=593.7075005910945, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=23221, @variance=0.02556879847506867, @q_variance=0.0>}
+allocation_map: {"kuber-worker" => {tier: "local", pods: 2}, "kuber-worker-2" => {tier: "local", pods: 3}}
+node_utilization: {"kuber-worker" => 1, "kuber-worker-2" => 1}
+costs: 0 per day
+=======================================
+BMAP {"auth" => {"kuber-worker" => 1, "kuber-worker-2" => 0}, "image" => {"kuber-worker" => 0, "kuber-worker-2" => 1}, "persistence" => {"kuber-worker" => 0, "kuber-worker-2" => 1}, "recommender" => {"kuber-worker" => 1, "kuber-worker-2" => 0}, "webui" => {"kuber-worker" => 0, "kuber-worker-2" => 1}}
+I, [2026-12-09T00:30:56.131346 #11270]  INFO -- : Normalized replica spreads for microservices: [0.0, 0.0, 0.0, 0.0, 0.0]
+I, [2026-12-09T00:30:56.131485 #11270]  INFO -- : Replica spread for auth: [1, 0] raw Gini: 0.5 normalized: 0.0
+I, [2026-12-09T00:30:56.131519 #11270]  INFO -- : Replica spread for image: [0, 1] raw Gini: 0.5 normalized: 0.0
+I, [2026-12-09T00:30:56.131540 #11270]  INFO -- : Replica spread for persistence: [0, 1] raw Gini: 0.5 normalized: 0.0
+I, [2026-12-09T00:30:56.131560 #11270]  INFO -- : Replica spread for recommender: [1, 0] raw Gini: 0.5 normalized: 0.0
+I, [2026-12-09T00:30:56.131579 #11270]  INFO -- : Replica spread for webui: [0, 1] raw Gini: 0.5 normalized: 0.0
+I, [2026-12-09T00:30:56.131625 #11270]  INFO -- : Replica spread normalized Gini (avg across microservices): 0.0
+I, [2026-12-09T00:30:56.131681 #11270]  INFO -- : Global cluster spreading normalized Gini: 0.0 distribution: [2, 3]
+=============================================================================
+I, [2026-12-09T00:30:56.132254 #11270]  INFO -- : Calculating chain and customer stats
+Weighted sum: 0.03937098950277258
+Result:
+-0.03937098950277258

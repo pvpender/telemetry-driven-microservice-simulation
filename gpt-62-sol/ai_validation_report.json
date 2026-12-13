@@ -1,0 +1,58 @@
+{
+  "status": "FAIL",
+  "deterministic_status": "FAIL",
+  "confirmed_deterministic_violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "normalized(4).json sets warmup_duration to 10.0 seconds. For all-scenarios.csv, workload.warmup_seconds is 10.0 and workload.excluded_requests is 2. call_graph.excluded_before_classification also records 2 exclusions. The config applies a second warm-up to an already filtered replay."
+    }
+  ],
+  "additional_violations": [],
+  "disagreements": [],
+  "violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": 0,
+      "actual": 10.0,
+      "severity": "blocker",
+      "evidence": "normalized(4).json sets warmup_duration to 10.0 seconds. For all-scenarios.csv, workload.warmup_seconds is 10.0 and workload.excluded_requests is 2. call_graph.excluded_before_classification also records 2 exclusions. The config applies a second warm-up to an already filtered replay."
+    }
+  ],
+  "warnings": [
+    {
+      "rule_id": "GEN-013",
+      "path": "normalized_validation_report.json",
+      "evidence": "The supplied report declares FAIL but omits the source dataset, workload start time and duration, and artifact identifiers needed to verify its scope. TIME-009 was confirmed directly from the current candidate and artifacts."
+    },
+    {
+      "rule_id": "TIME-003",
+      "path": "start_time",
+      "evidence": "all-scenarios.csv was unavailable for comparison with the first Generation.Time value."
+    },
+    {
+      "rule_id": "REPLAY-002",
+      "path": "request_generation.filename",
+      "evidence": "all-scenarios.csv was unavailable for verification of the expected 23,631 data rows."
+    },
+    {
+      "rule_id": "REPLAY-003",
+      "path": "request_generation.filename",
+      "evidence": "all-scenarios.csv was unavailable for verification that Generation.Time values are finite and monotonically non-decreasing."
+    },
+    {
+      "rule_id": "REPLAY-004",
+      "path": "request_generation.filename",
+      "evidence": "all-scenarios.csv was unavailable for verification of workflow IDs and per-scenario counts."
+    },
+    {
+      "rule_id": "REPLAY-005",
+      "path": "request_generation.filename",
+      "evidence": "all-scenarios.csv was unavailable for verification of customer IDs."
+    }
+  ]
+}

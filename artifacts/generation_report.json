@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "generator": "generate_model_artifacts_advanced.py",
+  "source_dataset": "trace-small.csv",
+  "parameters": {
+    "input": "trace-small.csv",
+    "trace_rules": null,
+    "deployment": "teastore-ribbon-kieker-old.yaml",
+    "scenario_rules": null,
+    "warmup_seconds": 10.0,
+    "start_time_unix": null,
+    "end_time_unix": null,
+    "clock_skew_tolerance_ms": 10.0,
+    "one_way_divisor": 2.0,
+    "distribution": "quantile-mixture",
+    "sd_cap_divisor": 20.0,
+    "sd_cap_grid": null,
+    "fanout_mode": "variants",
+    "max_fanout_variants": 8,
+    "min_fanout_variant_count": 5,
+    "external_k6": null,
+    "k6_metric": "http_req_duration",
+    "k6_match_tolerance_ms": 100.0,
+    "min_k6_match_rate": 0.8,
+    "max_external_negative_rate": 0.1,
+    "seed": 12345
+  },
+  "initial_root_count": 23633,
+  "classified_request_count": 23631,
+  "unclassified_request_count": 0,
+  "model_workflow_count": 18,
+  "fanout": {
+    "mode": "variants",
+    "max_variants_per_base_scenario": 8,
+    "min_frequent_signature_count": 5,
+    "base_scenario_count": 9,
+    "scenarios": [
+      {
+        "name": "CartActionServlet.handleGETRequest",
+        "request_count": 4373,
+        "observed_unique_signatures": 6,
+        "modelled_variants": 6,
+        "exact_signature_coverage": 1.0,
+        "mean_assignment_l1_calls": 0.0
+      },
+      {
+        "name": "CartServlet.handleGETRequest",
+        "request_count": 3097,
+        "observed_unique_signatures": 5,
+        "modelled_variants": 4,
+        "exact_signature_coverage": 0.9996771068776235,
+        "mean_assignment_l1_calls": 0.00032289312237649337
+      },
+      {
+        "name": "CategoryServlet.handleGETRequest",
+        "request_count": 3098,
+        "observed_unique_signatures": 5,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 0.9987088444157521,
+        "mean_assignment_l1_calls": 0.002905100064557779
+      },
+      {
+        "name": "IndexServlet.handleGETRequest",
+        "request_count": 4364,
+        "observed_unique_signatures": 2,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 0.9995417048579285,
+        "mean_assignment_l1_calls": 0.00045829514207149406
+      },
+      {
+        "name": "LoginActionServlet.handlePOSTRequest",
+        "request_count": 2480,
+        "observed_unique_signatures": 2,
+        "modelled_variants": 2,
+        "exact_signature_coverage": 1.0,
+        "mean_assignment_l1_calls": 0.0
+      },
+      {
+        "name": "LoginServlet.handleGETRequest",
+        "request_count": 1242,
+        "observed_unique_signatures": 2,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 0.999194847020934,
+        "mean_assignment_l1_calls": 0.0008051529790660225
+      },
+      {
+        "name": "OrderServlet.handleGETRequest",
+        "request_count": 638,
+        "observed_unique_signatures": 1,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 1.0,
+        "mean_assignment_l1_calls": 0.0
+      },
+      {
+        "name": "ProductServlet.handleGETRequest",
+        "request_count": 3098,
+        "observed_unique_signatures": 7,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 0.9967721110393802,
+        "mean_assignment_l1_calls": 0.00936087798579729
+      },
+      {
+        "name": "ProfileServlet.handleGETRequest",
+        "request_count": 1241,
+        "observed_unique_signatures": 3,
+        "modelled_variants": 1,
+        "exact_signature_coverage": 0.9967767929089444,
+        "mean_assignment_l1_calls": 0.014504431909750202
+      }
+    ],
+    "model_scenario_count": 18,
+    "exact_signature_coverage": 0.9989634896800624
+  },
+  "warnings": [
+    "External client-to-cluster latency is set to 1E-6 because no per-request k6 output was supplied"
+  ],
+  "limitations": [
+    "max_processes is an observed concurrency lower bound, not a measured pool limit",
+    "service-time distributions remain pooled by microservice for KubeTwin compatibility",
+    "sd-cap-grid optimizes marginal fits and must be followed by end-to-end validation",
+    "fanout variants approximate empirical signatures with a bounded number of KubeTwin workflows"
+  ]
+}

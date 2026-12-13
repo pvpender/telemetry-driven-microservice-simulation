@@ -1,0 +1,470 @@
+  {
+  "schema_version": 1,
+  "title": "KubeTwin normalized configuration validation rules",
+  "purpose": "Deterministic and AI-assisted review of generated_normalized_config.json against INPUT_SPEC and generated model artifacts",
+  "config_format": "Normalized JSON configuration that has already been loaded successfully by KubeTwin",
+  "source_of_truth": {
+    "primary": "INPUT_SPEC and the generated artifacts listed in inputs",
+    "example": "Syntax only; facts must not be copied from examples",
+    "docs": "Syntax and KubeTwin semantics only",
+    "replay_csv": "Verification only; raw replay contents are not an instruction to add or change model parameters"
+  },
+  "inputs": {
+    "config": "generated_normalized_config.json",
+    "deployment": "collected_pods_info.json",
+    "call_graph": "call_graph.json",
+    "network_model": "network_model.json",
+    "service_times": "service_times.json",
+    "workload": "workload.json",
+    "deterministic_report": "normalized_validation_report.json",
+    "docs": "CONFIGURATION.md"
+  },
+  "severity": {
+    "blocker": "Configuration must not be accepted or executed as a valid model",
+    "warning": "Allowed only when the corresponding input explicitly declares the condition as an assumption"
+  },
+  "comparison_rules": {
+    "numeric_tolerance_seconds": 0.000001,
+    "distribution_names": "lognorm and log_norm are equivalent during comparison; log_norm is the canonical KubeTwin DSL spelling",
+    "workflow_edges": "Compare directed caller-callee edges as a set; duplicate calls to the same service do not create new edge types",
+    "ids": "Compare numeric workflow and customer IDs after integer conversion, not JSON key types"
+  },
+  "general_rules": [
+    {
+      "id": "GEN-001",
+      "severity": "blocker",
+      "requirement": "Use only INPUT_SPEC, documented defaults and explicitly declared assumptions. Do not invent services, nodes, calls, resources, distributions or locations."
+    },
+    {
+      "id": "GEN-002",
+      "severity": "blocker",
+      "requirement": "Do not add or remove required parameters. Preserve identifiers, numeric values and measurement units."
+    },
+    {
+      "id": "GEN-003",
+      "severity": "blocker",
+      "requirement": "Every reference must point to an existing object. Placeholder, TBD, NaN, Infinity and unresolved values are forbidden."
+    },
+    {
+      "id": "GEN-004",
+      "severity": "blocker",
+      "requirement": "All mandatory INPUT_SPEC elements must be covered unless an explicit rule permits omission."
+    },
+    {
+      "id": "GEN-005",
+      "severity": "blocker",
+      "requirement": "Do not use an MDN model or mdn_file. Use clusters + latency_models, not federation."
+    },
+    {
+      "id": "GEN-006",
+      "severity": "blocker",
+      "requirement": "Use request_generation({filename: ...}), not request_gen, for replay-based workload."
+    },
+    {
+      "id": "GEN-007",
+      "severity": "blocker",
+      "requirement": "All durations in the Ruby DSL must use Timespan.second. In normalized JSON, durations must be numeric seconds."
+    },
+    {
+      "id": "GEN-008",
+      "severity": "blocker",
+      "requirement": "evaluation is mandatory. If evaluation data is absent, costs are zero and no penalty is defined."
+    },
+    {
+      "id": "GEN-009",
+      "severity": "blocker",
+      "requirement": "When location information is missing, users occupy location 0 and the cluster occupies location 1. Unless specified otherwise, there is one customer with ID 1."
+    },
+    {
+      "id": "GEN-010",
+      "severity": "blocker",
+      "requirement": "Default cluster type is mec. Default cluster tier and microservice node_affinity are local. A missing cluster name may be generated deterministically from available application metadata."
+    },
+    {
+      "id": "GEN-011",
+      "severity": "blocker",
+      "requirement": "If CPU or memory requirements are absent, distribute the available node resources across pods consistently. Do not present these values as measured values."
+    },
+    {
+      "id": "GEN-012",
+      "severity": "blocker",
+      "requirement": "A service with null service-time data may be omitted only when it has no workflow influence or no calls. If present, its missing distribution must remain explicitly unresolved and must not be invented."
+    },
+    {
+      "id": "GEN-013",
+      "severity": "blocker",
+      "requirement": "Never let expected or actual values from an old validation report override the current INPUT_SPEC. A deterministic report applies only to the same candidate, artifacts and experiment. Fix the candidate to match current workload, service_times and network_model; never change those artifacts to match a generated configuration."
+    }
+  ],
+  "rules": [
+    {
+      "id": "SVC-001",
+      "severity": "blocker",
+      "path": "services and microservice_types",
+      "requirement": "The service name sets must be identical. No missing or extra services are allowed, except omission explicitly allowed by GEN-012."
+    },
+    {
+      "id": "SVC-002",
+      "severity": "blocker",
+      "path": "services.<name>.selector",
+      "requirement": "selector must equal the service key."
+    },
+    {
+      "id": "REPL-001",
+      "severity": "blocker",
+      "path": "replica_sets.<name>.selector",
+      "requirement": "Every replica selector must reference an existing service."
+    },
+    {
+      "id": "REPL-002",
+      "severity": "blocker",
+      "path": "replica_sets.<name>.selector",
+      "requirement": "Every replica selector must reference an existing microservice type."
+    },
+    {
+      "id": "REPL-003",
+      "severity": "blocker",
+      "path": "replica_sets.<name>.replicas",
+      "requirement": "replicas must be a positive integer and must not be a boolean."
+    },
+    {
+      "id": "REPL-004",
+      "severity": "blocker",
+      "path": "replica_sets.<name>.name",
+      "requirement": "replica_set.name must equal the replica set key."
+    },
+    {
+      "id": "REPL-005",
+      "severity": "blocker",
+      "path": "replica_sets selectors",
+      "requirement": "The replica selector set must equal the declared service set."
+    },
+    {
+      "id": "TIME-001",
+      "severity": "blocker",
+      "path": "start_time",
+      "requirement": "start_time must be a finite Unix timestamp."
+    },
+    {
+      "id": "TIME-002",
+      "severity": "blocker",
+      "path": "start_time",
+      "requirement": "start_time must equal workload.start_time_unix within numeric_tolerance_seconds."
+    },
+    {
+      "id": "TIME-003",
+      "severity": "blocker",
+      "path": "start_time",
+      "requirement": "start_time must equal the first Generation.Time in replay CSV within numeric_tolerance_seconds."
+    },
+    {
+      "id": "TIME-004",
+      "severity": "blocker",
+      "path": "duration",
+      "requirement": "duration must be greater than zero."
+    },
+    {
+      "id": "TIME-005",
+      "severity": "blocker",
+      "path": "duration",
+      "requirement": "duration must equal workload.duration_seconds within numeric_tolerance_seconds."
+    },
+    {
+      "id": "TIME-006",
+      "severity": "blocker",
+      "path": "warmup_duration",
+      "requirement": "warmup_duration must be non-negative."
+    },
+    {
+      "id": "TIME-007",
+      "severity": "blocker",
+      "path": "cooldown_duration",
+      "requirement": "cooldown_duration must be non-negative."
+    },
+    {
+      "id": "TIME-008",
+      "severity": "blocker",
+      "path": "warmup_duration",
+      "requirement": "warmup_duration must be less than total duration."
+    },
+    {
+      "id": "TIME-009",
+      "severity": "blocker",
+      "path": "warmup_duration",
+      "requirement": "If replay has already been filtered to exclude warm-up, warmup_duration must be zero. A second warm-up interval is forbidden."
+    },
+    {
+      "id": "WF-001",
+      "severity": "blocker",
+      "path": "workflow_types",
+      "requirement": "The workflow ID set must equal workload.workflow_ids values. IDs must be contiguous integers starting at 1."
+    },
+    {
+      "id": "WF-002",
+      "severity": "blocker",
+      "path": "workflow_types.<id>",
+      "requirement": "Every workflow ID must resolve to a scenario named in workload.workflow_ids."
+    },
+    {
+      "id": "WF-003",
+      "severity": "blocker",
+      "path": "workflow_types.<id>.component_sequence",
+      "requirement": "Recursively extracted directed caller-callee edges, including nested calls and parallel branches, must exactly equal the corresponding call_graph scenario edges. No missing or extra calls are allowed."
+    },
+    {
+      "id": "WF-004",
+      "severity": "blocker",
+      "path": "workflow_types.<id>.caller",
+      "requirement": "Every caller must be a declared service."
+    },
+    {
+      "id": "WF-005",
+      "severity": "blocker",
+      "path": "workflow_types.<id>.callee",
+      "requirement": "Every callee must be a declared service."
+    },
+    {
+      "id": "DIST-001",
+      "severity": "blocker",
+      "path": "distribution",
+      "requirement": "Every distribution must be an object with a distribution name and args. Scalar distributions use an args object; mixtures use a component list."
+    },
+    {
+      "id": "DIST-002",
+      "severity": "blocker",
+      "path": "distribution.args",
+      "requirement": "For non-mixture distributions args must be an object."
+    },
+    {
+      "id": "DIST-003",
+      "severity": "blocker",
+      "path": "distribution.args.seed",
+      "requirement": "seed must be an integer and must not be a boolean."
+    },
+    {
+      "id": "DIST-004",
+      "severity": "blocker",
+      "path": "distribution.args.<parameter>",
+      "requirement": "All non-seed scalar distribution parameters must be finite numbers."
+    },
+    {
+      "id": "DIST-005",
+      "severity": "blocker",
+      "path": "distribution.args.sigma",
+      "requirement": "sigma must be greater than zero when present."
+    },
+    {
+      "id": "DIST-006",
+      "severity": "blocker",
+      "path": "distribution.args.sd",
+      "requirement": "sd must be non-negative when present; sd=0 is required for a zero-delay Gaussian."
+    },
+    {
+      "id": "DIST-007",
+      "severity": "blocker",
+      "path": "mixture.args",
+      "requirement": "A Gaussian mixture must contain a non-empty list of component distribution objects."
+    },
+    {
+      "id": "DIST-008",
+      "severity": "blocker",
+      "path": "mixture.args[i].weight",
+      "requirement": "Every mixture component must have a positive finite weight and its own valid distribution and args."
+    },
+    {
+      "id": "DIST-009",
+      "severity": "blocker",
+      "path": "mixture.args weights",
+      "requirement": "Component weights must sum to 1 within 1E-9."
+    },
+    {
+      "id": "NUM-001",
+      "severity": "blocker",
+      "path": "clusters.<name>.node_number",
+      "requirement": "node_number must be a positive integer."
+    },
+    {
+      "id": "NUM-002",
+      "severity": "blocker",
+      "path": "clusters.<name>.node_resources_cpu",
+      "requirement": "Node CPU resources must be positive and finite."
+    },
+    {
+      "id": "NUM-003",
+      "severity": "blocker",
+      "path": "clusters.<name>.node_resources_memory",
+      "requirement": "Node memory resources must be positive and finite."
+    },
+    {
+      "id": "NUM-004",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.resources_requirements_cpu",
+      "requirement": "Pod CPU request must be positive and finite."
+    },
+    {
+      "id": "NUM-005",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.resources_requirements_memory",
+      "requirement": "Pod memory request must be positive and finite."
+    },
+    {
+      "id": "NUM-006",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.node_affinity",
+      "requirement": "node_affinity must reference an existing cluster tier."
+    },
+    {
+      "id": "NUM-007",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.service_time_distribution",
+      "requirement": "mec and cloud distributions must match service_times.json for the same service, including distribution name normalization and all args. Null is allowed only under GEN-012."
+    },
+    {
+      "id": "NUM-008",
+      "severity": "blocker",
+      "path": "aggregate CPU requests",
+      "requirement": "Total pod CPU requests must not exceed total node CPU capacity."
+    },
+    {
+      "id": "NUM-009",
+      "severity": "blocker",
+      "path": "aggregate memory requests",
+      "requirement": "Total pod memory requests must not exceed total node memory capacity."
+    },
+    {
+      "id": "NUM-010",
+      "severity": "blocker",
+      "path": "latency_models",
+      "requirement": "The matrix must contain one row per location: users plus clusters."
+    },
+    {
+      "id": "NUM-011",
+      "severity": "blocker",
+      "path": "latency_models[i]",
+      "requirement": "The matrix must be compact upper-triangular: row i has location_count-i cells."
+    },
+    {
+      "id": "NUM-012",
+      "severity": "blocker",
+      "path": "latency_models[0][j], j>=1",
+      "requirement": "Every user-to-cluster distribution must match the corresponding network_model.latency_models[0][j] cell when a schema-v2 matrix is provided, otherwise external_client.one_way when available, otherwise network_model.one_way. Distribution names are compared after normalization."
+    },
+    {
+      "id": "NUM-013",
+      "severity": "blocker",
+      "path": "latency_models[0][j].args, j>=1",
+      "requirement": "Every user-to-cluster args object must exactly match the external distribution selected by NUM-012."
+    },
+    {
+      "id": "NUM-014",
+      "severity": "blocker",
+      "path": "latency_models[i][j], i>=1",
+      "requirement": "Intra-cluster and inter-cluster latency cells are not restricted to zero or constant distributions. When a schema-v2 network model declares latency_models or internal_rpc.one_way, every internal cell must exactly match the corresponding declared distribution, including normalized distribution type and all args. When no internal distribution is declared, this rule imposes no constant-only restriction; generic distribution and provenance rules still apply."
+    },
+    {
+      "id": "NUM-015",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.max_processes",
+      "requirement": "max_processes is mandatory and must be a positive integer. It must not be omitted: KubeTwin otherwise silently uses 1 blocking process per container. Services without trace samples still require an explicit measured or declared assumption."
+    },
+    {
+      "id": "NUM-016",
+      "severity": "blocker",
+      "path": "microservice_types.<name>.max_processes",
+      "requirement": "For services with trace samples, max_processes must equal the observed per-pod estimate in service_times.json. The estimate is the maximum number of overlapping inclusive endpoint intervals and must not be below the observed active-request maximum."
+    },
+    {
+      "id": "REPLAY-001",
+      "severity": "blocker",
+      "path": "request_generation.filename",
+      "requirement": "The basename must equal workload.replay_file basename."
+    },
+    {
+      "id": "REPLAY-002",
+      "severity": "blocker",
+      "path": "replay CSV",
+      "requirement": "The row count must equal workload.request_count."
+    },
+    {
+      "id": "REPLAY-003",
+      "severity": "blocker",
+      "path": "Generation.Time",
+      "requirement": "Generation.Time values must be finite and monotonically non-decreasing."
+    },
+    {
+      "id": "REPLAY-004",
+      "severity": "blocker",
+      "path": "Workflow.Type.ID",
+      "requirement": "The ID set must equal workload.workflow_ids values, and every scenario count must match workload.scenarios."
+    },
+    {
+      "id": "REPLAY-005",
+      "severity": "blocker",
+      "path": "Customer.ID",
+      "requirement": "The customer ID set must equal config.customers keys after integer conversion."
+    }
+  ],
+  "review_protocol": {
+    "deterministic_report_role": "Read normalized_validation_report.json together with the candidate and INPUT_SPEC only when they belong to the same candidate and experiment. Deterministic findings are authoritative for the rules they cover unless concrete evidence proves the finding incorrect.",
+    "report_scope": "Before using expected values from a report, verify that source_dataset, workload.start_time_unix, workload.duration_seconds and artifact contents match the current INPUT_SPEC. Otherwise return a stale-report warning and ignore its numeric values.",
+    "no_expected_override": "Never give expected or actual values from validation reports priority over current workload.json, service_times.json or network_model.json. Reports diagnose candidate errors; they are not an alternative source of model parameters.",
+    "confirm_findings": "Map every deterministic violation to its rule ID and verify it against the candidate and INPUT_SPEC. Preserve confirmed violations instead of repeating the same analysis from scratch.",
+    "deduplication": "Merge identical findings with the same rule ID and path. Do not count deterministic and AI-detected instances of the same issue as separate defects.",
+    "additional_semantic_review": "Look for missing, extra or semantically inconsistent values that the deterministic checks do not cover. Do not weaken an existing deterministic violation merely because another part of the configuration looks correct.",
+    "disagreements": "If the AI reviewer disagrees with a deterministic finding, report it separately as a disagreement with concrete evidence. Never silently discard or override the deterministic finding.",
+    "required_evidence": "For every violation provide the rule ID, configuration path, expected value, actual value and the INPUT_SPEC, artifact or deterministic report field proving the violation.",
+    "no_unproven_errors": "Do not report a violation without an explicitly violated rule and concrete evidence.",
+    "no_rewriting": "The reviewer reports violations but does not rewrite the candidate configuration.",
+    "acceptance": "PASS is allowed only when the deterministic report has no blocker violations and the AI review finds no additional blocker violations or unresolved disagreements. Warnings require an explicit assumption in INPUT_SPEC.",
+    "insufficient_input": "Return INSUFFICIENT_INPUT when required facts are missing or contradictory instead of inventing values."
+  },
+  "expected_review_output": {
+    "status": "PASS | FAIL | INSUFFICIENT_INPUT",
+    "deterministic_status": "PASS | FAIL | NOT_PROVIDED",
+    "confirmed_deterministic_violations": [
+      {
+        "rule_id": "Rule ID from the deterministic report",
+        "path": "Path from the deterministic report",
+        "expected": "Expected value or condition",
+        "actual": "Actual value or condition",
+        "severity": "blocker | warning",
+        "evidence": "Candidate and INPUT_SPEC fields confirming the finding"
+      }
+    ],
+    "additional_violations": [
+      {
+        "rule_id": "TIME-008 | SVC-001 | WF-003 | NUM-014 | another listed ID",
+        "path": "JSON path to the violated field",
+        "expected": "Expected value or condition",
+        "actual": "Actual value or condition",
+        "severity": "blocker | warning",
+        "evidence": "Exact INPUT_SPEC or artifact field proving the violation"
+      }
+    ],
+    "disagreements": [
+      {
+        "rule_id": "Rule ID disputed by the AI reviewer",
+        "deterministic_finding": "Finding from the deterministic report",
+        "ai_assessment": "Different assessment",
+        "evidence": "Concrete evidence requiring resolution"
+      }
+    ],
+    "violations": [
+      {
+        "rule_id": "TIME-008 | SVC-001 | WF-003 | NUM-014 | another listed ID",
+        "path": "JSON path to the violated field",
+        "expected": "Expected value or condition",
+        "actual": "Actual value or condition",
+        "severity": "blocker | warning",
+        "evidence": "Exact INPUT_SPEC or artifact field proving the violation"
+      }
+    ],
+    "warnings": [
+      {
+        "rule_id": "Listed rule ID",
+        "path": "JSON path",
+        "evidence": "Declared assumption or missing-data explanation"
+      }
+    ]
+  }
+}

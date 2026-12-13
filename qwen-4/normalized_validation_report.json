@@ -1,0 +1,717 @@
+{
+  "status": "FAIL",
+  "summary": {
+    "checks": 2107,
+    "errors": 114
+  },
+  "violations": [
+    {
+      "rule_id": "SVC-001",
+      "path": "services/microservice_types",
+      "expected": [
+        "teastore-auth",
+        "teastore-image",
+        "teastore-persistence",
+        "teastore-recommender",
+        "teastore-webui"
+      ],
+      "actual": [
+        "auth",
+        "image",
+        "persistence",
+        "recommender",
+        "webui"
+      ]
+    },
+    {
+      "rule_id": "SVC-002",
+      "path": "services.teastore-auth.selector",
+      "expected": "teastore-auth",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "SVC-002",
+      "path": "services.teastore-image.selector",
+      "expected": "teastore-image",
+      "actual": "image"
+    },
+    {
+      "rule_id": "SVC-002",
+      "path": "services.teastore-persistence.selector",
+      "expected": "teastore-persistence",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "SVC-002",
+      "path": "services.teastore-recommender.selector",
+      "expected": "teastore-recommender",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "SVC-002",
+      "path": "services.teastore-webui.selector",
+      "expected": "teastore-webui",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "replica_sets.teastore-auth.selector",
+      "expected": "Existing service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "replica_sets.teastore-image.selector",
+      "expected": "Existing service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "replica_sets.teastore-persistence.selector",
+      "expected": "Existing service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "replica_sets.teastore-recommender.selector",
+      "expected": "Existing service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "REPL-001",
+      "path": "replica_sets.teastore-webui.selector",
+      "expected": "Existing service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "REPL-005",
+      "path": "replica_sets selectors",
+      "expected": [
+        "teastore-auth",
+        "teastore-image",
+        "teastore-persistence",
+        "teastore-recommender",
+        "teastore-webui"
+      ],
+      "actual": [
+        "auth",
+        "image",
+        "persistence",
+        "recommender",
+        "webui"
+      ]
+    },
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": "0 for replay already filtered by warm-up",
+      "actual": 10.0
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.1.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.1.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.2.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.2.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.2.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.2.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.3.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.3.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.3.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.3.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.4.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.4.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.4.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.4.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.5.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.5.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.5.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.5.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.6.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.6.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.6.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.6.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.7.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.7.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.7.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.7.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.7.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.7.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.7.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.7.callee",
+      "expected": "Declared service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.8.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.8.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.8.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.8.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.8.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.8.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.8.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.8.callee",
+      "expected": "Declared service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.9.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.9.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.9.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.9.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.9.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.9.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.9.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.9.callee",
+      "expected": "Declared service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.10.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.10.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.10.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.10.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.10.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.10.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.10.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.10.callee",
+      "expected": "Declared service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.11.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.11.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.11.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.11.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.11.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.11.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.12.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.12.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.12.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.12.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.12.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.12.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.13.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.13.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.14.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.14.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.14.caller",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.14.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.15.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.15.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.15.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.15.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.15.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.15.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.16.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.16.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.16.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.16.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.16.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.16.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.17.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.17.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.17.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.17.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.17.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.17.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.17.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.17.callee",
+      "expected": "Declared service",
+      "actual": "recommender"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.18.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.18.callee",
+      "expected": "Declared service",
+      "actual": "image"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.18.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.18.callee",
+      "expected": "Declared service",
+      "actual": "auth"
+    },
+    {
+      "rule_id": "WF-004",
+      "path": "workflow_types.18.caller",
+      "expected": "Declared service",
+      "actual": "webui"
+    },
+    {
+      "rule_id": "WF-005",
+      "path": "workflow_types.18.callee",
+      "expected": "Declared service",
+      "actual": "persistence"
+    },
+    {
+      "rule_id": "NUM-010",
+      "path": "latency_models rows",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[0]",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[1]",
+      "expected": 2,
+      "actual": 1
+    }
+  ]
+}

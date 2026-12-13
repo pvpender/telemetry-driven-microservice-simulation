@@ -1,0 +1,99 @@
+You generate a simulation model configuration from a machine-readable specification for the KubeTwin system.
+
+SOURCE OF TRUTH
+- INPUT_SPEC contains all permitted facts and assumptions.
+- EXAMPLE demonstrates syntax only and is not a source of facts.
+- DOCS contains the complete documentation for constructing the simulation model.
+
+STRICT CONSTRAINTS
+1. Use only information provided in INPUT_SPEC.
+2. Do not add or remove parameters.
+3. Preserve identifiers, numerical values, and units of measurement.
+4. Every reference must point to an existing object.
+5. Do not use placeholders, TBD, or undefined values.
+6. Do not make assumptions that are not explicitly stated.
+7. Cover all mandatory elements of INPUT_SPEC.
+8. Output only the configuration file, without explanations or Markdown (except when necessary for correct rendering).
+9. If the requirements are contradictory or the available data is insufficient, return:
+   {"status":"INSUFFICIENT_INPUT","errors":[...]}
+10. Do not report success if the file violates any of the constraints.
+11. The MDN model is not used.
+12. All indentation is syntactically significant.
+13. Information from the replay_file specified in workload.json is not required for constructing the model.
+
+INPUT_SPEC:
+1. Information about the Kubernetes system configuration is contained in collected_pods_info.json.
+2. Information about the request call graph is contained in call_graph.json.
+3. Information about the network model is contained in network_model.json.
+4. Information about service latency distributions is contained in service_times.json.
+5. Information about the generated workload is contained in workload.json.
+6. If location information is missing, assume that users are located in one location and the cluster is located in another.
+7. If cluster type information is missing, use :mec by default.
+8. If the cluster name is missing, generate it yourself.
+9. If cluster tier and node_affinity information is missing, set them to local.
+10. If the required memory and CPU resources are not specified, distribute the available resources evenly among the pods based on the node parameters.
+11. Creating a file is permitted.
+12. If evaluation data is unavailable, set costs to 0 and leave penalty unspecified.
+13. If service latency data is specified as null, the service either has no impact or receives no calls. In such cases, omitting the service is permitted.
+14. The presence of only one One-way distribution means that latency exists only between the users and the cluster, while there is no latency between nodes within the cluster.
+15. Unless otherwise specified, assume that all clients are located in the same location and share the same ID.
+16. Use the clusters + latency_models mode.
+17. The simulation system does not allow explicit selection of a specific cluster for a service.
+18. It is acceptable if not all information from the provided documents can be fully represented in the simulation system.
+19. In the microservice_types block, max_processes can be specified for each microservice to define the maximum number of parallel threads.
+20. The absence of latency is represented by a very small constant: { distribution: :constant, args: { value: 1E-6 } }.
+
+DOCS:
+1. The documentation is contained in CONFIGURATION.md.
+2. The documentation contains an error: :lognorm is actually named :log_norm.
+3. File-based distribution is specified using the request_generation({ filename: <filepath> }) directive.
+4. All durations must be specified using Timespan.second.
+5. The evaluation block is a mandatory part of the configuration.
+6. The quantile mixture from service_times.json and network_model.json is represented as distribution: :mixture; args is a list of components, each with distribution: :gaussian, a positive weight, and its own args {mean, sd, seed}. The sum of all weights must equal 1.
+
+EXAMPLE:
+start_time DateTime.civil(2020, 5, 28, 0, 0, 0).to_time
+warmup_duration Timespan.seconds(10)
+cooldown_duration Timespan.seconds(10)
+duration Timespan.seconds(10_000)
+stats_print_interval 1
+seed 12345
+
+federation \
+'{
+  "resources": { "cluster1": { "cpu": "4000", "mem": "8000" } },
+  "latencies": []
+}'
+
+customers \
+  1 => { location_id: 0 }
+
+workflow_types \
+  1 => { component_sequence: [ { name: "my_service" } ] }
+
+request_gen \
+  1 => {
+    workflow_types: 1,
+    starting_time: start_time,
+    request_distribution: { distribution: :exponential, args: { rate: 10, seed: seed } },
+    num_requests: 1000,
+    num_customers: 1
+  }
+
+microservice_types \
+  "my_service" => {
+    service_time_distribution: {
+      mec:   { distribution: :gaussian, args: { mean: 0.01, sd: 0.002, seed: seed } },
+      cloud: { distribution: :gaussian, args: { mean: 0.05, sd: 0.006, seed: seed } }
+    },
+    resources_requirements_cpu: 200,
+    resources_requirements_memory: 40,
+    node_affinity: "local",
+    rps: 100
+  }
+
+services \
+  'my_service' => { serviceName: 'my_service', selector: 'my_service' }
+
+replica_sets \
+  'app1' => { name: 'app1', selector: 'my_service', replicas: 1 }

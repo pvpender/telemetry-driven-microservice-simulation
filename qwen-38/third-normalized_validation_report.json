@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "summary": {
+    "checks": 2107,
+    "errors": 3
+  },
+  "violations": [
+    {
+      "rule_id": "NUM-010",
+      "path": "latency_models rows",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[0]",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[1]",
+      "expected": 2,
+      "actual": 1
+    }
+  ]
+}

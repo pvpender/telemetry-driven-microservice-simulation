@@ -1,0 +1,31 @@
+====== Replica snapshot at simulation start ======
+microservice: auth, replicas: 1
+microservice: image, replicas: 1
+microservice: persistence, replicas: 1
+microservice: recommender, replicas: 1
+microservice: webui, replicas: 1
+total_replicas: 5
+==================================================
+====== Evaluating new allocation ======
+stats: received: 23629, closed: 23629
+TTR: (mean: 0.04174289663412403, variance: 0.025467854603359038, p50: 0.01856255531311035, p90: 0.08444929122924805, p95: 0.11031675338745117, p99: 0.19568514823913574, longer_than: {}) shorter_than: {}
+QTIME: (mean: 0.0, variance: 0.0)
+component_stats: {"auth" => #<KUBETWIN::ComponentStatistics:0x00007eff0a423488 @n=24870, @mean=0.002025635088117989, @m_2=0.9666222613654364, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=24870, @variance=3.886856171801988e-05, @q_variance=0.0>, "image" => #<KUBETWIN::ComponentStatistics:0x00007eff0a423348 @n=29166, @mean=0.0014896593098449797, @m_2=12.28022083755879, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=29166, @variance=0.0004210602035850777, @q_variance=0.0>, "persistence" => #<KUBETWIN::ComponentStatistics:0x00007eff0a423208 @n=103276, @mean=0.0006127357390567815, @m_2=0.642838099676847, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=103276, @variance=6.22452771413069e-06, @q_variance=0.0>, "recommender" => #<KUBETWIN::ComponentStatistics:0x00007eff0a4230c8 @n=6195, @mean=0.0004059788870946149, @m_2=0.007245037390441232, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=6195, @variance=1.1696863723670055e-06, @q_variance=0.0>, "webui" => #<KUBETWIN::ComponentStatistics:0x00007eff0a422f88 @n=23629, @mean=0.041741942959807626, @m_2=601.7544685681673, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=23629, @variance=0.025467854603359038, @q_variance=0.0>}
+allocation_map: {"teastore" => {tier: "local", pods: 5}}
+node_utilization: {"teastore" => 2}
+costs: 0 per day
+=======================================
+BMAP {"auth" => {"teastore" => 1}, "image" => {"teastore" => 1}, "persistence" => {"teastore" => 1}, "recommender" => {"teastore" => 1}, "webui" => {"teastore" => 1}}
+I, [2026-12-08T01:45:21.943416 #20280]  INFO -- : Normalized replica spreads for microservices: [0.0, 0.0, 0.0, 0.0, 0.0]
+I, [2026-12-08T01:45:21.943494 #20280]  INFO -- : Replica spread for auth: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T01:45:21.943513 #20280]  INFO -- : Replica spread for image: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T01:45:21.943524 #20280]  INFO -- : Replica spread for persistence: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T01:45:21.943536 #20280]  INFO -- : Replica spread for recommender: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T01:45:21.943547 #20280]  INFO -- : Replica spread for webui: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T01:45:21.943560 #20280]  INFO -- : Replica spread normalized Gini (avg across microservices): 0.0
+I, [2026-12-08T01:45:21.943596 #20280]  INFO -- : Global cluster spreading normalized Gini: 0.0 distribution: [5]
+=============================================================================
+I, [2026-12-08T01:45:21.944179 #20280]  INFO -- : Calculating chain and customer stats
+Weighted sum: 0.04174289663412403
+Result:
+-0.04174289663412403

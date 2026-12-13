@@ -1,0 +1,11 @@
+====== Replica snapshot at simulation start ======
+microservice: auth, replicas: 1
+microservice: image, replicas: 1
+microservice: persistence, replicas: 1
+microservice: recommender, replicas: 1
+microservice: webui, replicas: 1
+total_replicas: 5
+==================================================
+Resource saturation
+Result:
+-1000

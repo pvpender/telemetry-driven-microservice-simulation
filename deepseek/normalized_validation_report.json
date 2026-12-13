@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "summary": {
+    "checks": 2104,
+    "errors": 2
+  },
+  "violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": "0 for replay already filtered by warm-up",
+      "actual": 10.0
+    },
+    {
+      "rule_id": "REPLAY-001",
+      "path": "request_generation.filename",
+      "expected": "all-scenarios.csv",
+      "actual": ""
+    }
+  ]
+}

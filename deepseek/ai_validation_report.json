@@ -1,0 +1,28 @@
+{
+"status": "FAIL",
+"summary": {
+"checks": 2104,
+"errors": 3
+},
+"violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": "0 for replay already filtered by warm-up",
+"actual": 10.0
+},
+{
+"rule_id": "REPLAY-001",
+"path": "request_generation.filename",
+"expected": "all-scenarios.csv",
+"actual": ""
+},
+{
+"rule_id": "GEN-006",
+"path": "request_gen",
+"expected": "absent for replay-based workload; use request_generation({filename: ...})",
+"actual": "present"
+}
+]
+}
+

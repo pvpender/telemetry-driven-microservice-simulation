@@ -1,0 +1,63 @@
+{
+     "nodes": {
+          "kuber-worker": {
+               "memory": 4300,
+               "cpu": 3000
+          },
+          "kuber-worker-2": {
+               "memory": 4300,
+               "cpu": 3000
+          }
+     },
+     "pods": {
+          "teastore-auth": {
+               "nodeName": "kuber-worker-2",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-db": {
+               "nodeName": "kuber-worker",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-image": {
+               "nodeName": "kuber-worker",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-persistence": {
+               "nodeName": "kuber-worker",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-recommender": {
+               "nodeName": "kuber-worker-2",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-registry": {
+               "nodeName": "kuber-worker-2",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          },
+          "teastore-webui": {
+               "nodeName": "kuber-worker",
+               "replicas": 1,
+               "resources": [
+                    {}
+               ]
+          }
+     }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "deterministic_status": "FAIL",
+  "confirmed_deterministic_violations": [],
+  "additional_violations": [],
+  "disagreements": [
+    {
+      "rule_id": "NUM-010, NUM-011",
+      "deterministic_finding": "Expected latency_models to have 3 rows (and 3, 2 cells respectively), but actual is 2 rows (with 2, 1 cells).",
+      "ai_assessment": "The deterministic tool incorrectly assumed 3 locations by counting 2 clusters + 1 customer. However, both clusters ('one' and 'two') in new-normalized.json explicitly share the same location_id: 1. Furthermore, network_model.json confirms customer_location_id: 0 and cluster_location_id: 1, and its own latency_models array has exactly 2 rows. Thus, there are only 2 unique locations, making a 2-row upper-triangular matrix correct and perfectly matching the source network_model.json.",
+      "evidence": "new-normalized.json clusters 'one' and 'two' both have location_id: 1. network_model.json latency_models has exactly 2 rows."
+    }
+  ],
+  "violations": [],
+  "warnings": []
+}

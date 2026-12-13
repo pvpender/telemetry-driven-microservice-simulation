@@ -1,0 +1,31 @@
+====== Replica snapshot at simulation start ======
+microservice: teastore-auth, replicas: 1
+microservice: teastore-image, replicas: 1
+microservice: teastore-persistence, replicas: 1
+microservice: teastore-recommender, replicas: 1
+microservice: teastore-webui, replicas: 1
+total_replicas: 5
+==================================================
+====== Evaluating new allocation ======
+stats: received: 23631, closed: 23631
+TTR: (mean: 0.04174082183660312, variance: 0.025433990081883837, p50: 0.018523216247558594, p90: 0.08447718620300293, p95: 0.11090517044067383, p99: 0.19759869575500488, longer_than: {}) shorter_than: {}
+QTIME: (mean: 0.0, variance: 0.0)
+component_stats: {"teastore-auth" => #<KUBETWIN::ComponentStatistics:0x00007ff36c492db8 @n=24872, @mean=0.0019882542790228513, @m_2=0.8984687128950092, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=24872, @variance=3.612515431205055e-05, @q_variance=0.0>, "teastore-image" => #<KUBETWIN::ComponentStatistics:0x00007ff36c492c78 @n=29169, @mean=0.0014895187365374894, @m_2=12.280226444779101, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=29169, @variance=0.0004210170887540833, @q_variance=0.0>, "teastore-persistence" => #<KUBETWIN::ComponentStatistics:0x00007ff36c492b38 @n=103280, @mean=0.0006127178922907268, @m_2=0.642838961295961, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=103280, @variance=6.224294980547458e-06, @q_variance=0.0>, "teastore-recommender" => #<KUBETWIN::ComponentStatistics:0x00007ff36c4929f8 @n=6195, @mean=0.00040597888709461503, @m_2=0.007245037390441232, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=6195, @variance=1.1696863723670055e-06, @q_variance=0.0>, "teastore-webui" => #<KUBETWIN::ComponentStatistics:0x00007ff36c4928b8 @n=23631, @mean=0.04173986816228671, @m_2=601.005185634915, @q_mean=0.0, @q_m_2=0.0, @longer_than={}, @shorter_than={}, @received=23631, @variance=0.025433990081883837, @q_variance=0.0>}
+allocation_map: {"teastore" => {tier: "local", pods: 5}}
+node_utilization: {"teastore" => 2}
+costs: 0.0 per day
+=======================================
+BMAP {"teastore-auth" => {"teastore" => 1}, "teastore-image" => {"teastore" => 1}, "teastore-persistence" => {"teastore" => 1}, "teastore-recommender" => {"teastore" => 1}, "teastore-webui" => {"teastore" => 1}}
+I, [2026-12-08T04:47:04.560168 #34368]  INFO -- : Normalized replica spreads for microservices: [0.0, 0.0, 0.0, 0.0, 0.0]
+I, [2026-12-08T04:47:04.560323 #34368]  INFO -- : Replica spread for teastore-auth: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T04:47:04.560391 #34368]  INFO -- : Replica spread for teastore-image: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T04:47:04.560412 #34368]  INFO -- : Replica spread for teastore-persistence: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T04:47:04.560444 #34368]  INFO -- : Replica spread for teastore-recommender: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T04:47:04.560473 #34368]  INFO -- : Replica spread for teastore-webui: [1] raw Gini: 0.0 normalized: 0.0
+I, [2026-12-08T04:47:04.560511 #34368]  INFO -- : Replica spread normalized Gini (avg across microservices): 0.0
+I, [2026-12-08T04:47:04.560561 #34368]  INFO -- : Global cluster spreading normalized Gini: 0.0 distribution: [5]
+=============================================================================
+I, [2026-12-08T04:47:04.561136 #34368]  INFO -- : Calculating chain and customer stats
+Weighted sum: 0.04174082183660312
+Result:
+-0.04174082183660312

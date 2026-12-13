@@ -1,0 +1,33 @@
+====== Replica snapshot at simulation start ======
+microservice: auth, replicas: 1
+microservice: image, replicas: 1
+microservice: persistence, replicas: 1
+microservice: recommender, replicas: 1
+microservice: webui, replicas: 1
+total_replicas: 5
+==================================================
+bundler: failed to load command: bin/kube_twin (bin/kube_twin)
+/home/nic/MagDiss/KubeTwin/lib/kube_twin/ksimulation.rb:569:in 'block (2 levels) in KUBETWIN::KSimulation#evaluate_allocation': undefined method 'assignPod' for nil (NoMethodError)
+
+          s.assignPod(pod)
+           ^^^^^^^^^^
+        from <internal:numeric>:257:in 'Integer#times'
+        from /home/nic/MagDiss/KubeTwin/lib/kube_twin/ksimulation.rb:524:in 'block in KUBETWIN::KSimulation#evaluate_allocation'
+        from /home/nic/MagDiss/KubeTwin/lib/kube_twin/ksimulation.rb:519:in 'Hash#each'
+        from /home/nic/MagDiss/KubeTwin/lib/kube_twin/ksimulation.rb:519:in 'KUBETWIN::KSimulation#evaluate_allocation'
+        from bin/kube_twin:52:in '<top (required)>'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli/exec.rb:58:in 'Kernel.load'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli/exec.rb:58:in 'Bundler::CLI::Exec#kernel_load'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli.rb:455:in 'Bundler::CLI#exec'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/vendor/thor/lib/thor.rb:527:in 'Bundler::Thor.dispatch'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/cli.rb:29:in 'Bundler::CLI.start'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/exe/bundle:28:in 'block in <top (required)>'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/lib/bundler/friendly_errors.rb:117:in 'Bundler.with_friendly_errors'
+        from /home/nic/MagDiss/KubeTwin/vendor/bundle/ruby/3.4.0/gems/bundler-2.5.22/exe/bundle:20:in '<top (required)>'
+        from /home/nic/.rubies/ruby-3.4.12/bin/bundle:25:in 'Kernel#load'
+        from /home/nic/.rubies/ruby-3.4.12/bin/bundle:25:in '<main>'

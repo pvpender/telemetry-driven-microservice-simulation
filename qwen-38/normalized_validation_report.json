@@ -1,0 +1,51 @@
+{
+  "status": "FAIL",
+  "summary": {
+    "checks": 2107,
+    "errors": 7
+  },
+  "violations": [
+    {
+      "rule_id": "TIME-002",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0
+    },
+    {
+      "rule_id": "TIME-003",
+      "path": "start_time",
+      "expected": 1796244851.266423,
+      "actual": 1796774400.0
+    },
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": "0 for replay already filtered by warm-up",
+      "actual": 10.0
+    },
+    {
+      "rule_id": "NUM-010",
+      "path": "latency_models rows",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[0]",
+      "expected": 3,
+      "actual": 2
+    },
+    {
+      "rule_id": "NUM-011",
+      "path": "latency_models[1]",
+      "expected": 2,
+      "actual": 1
+    },
+    {
+      "rule_id": "REPLAY-001",
+      "path": "request_generation.filename",
+      "expected": "all-scenarios.csv",
+      "actual": ""
+    }
+  ]
+}

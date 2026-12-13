@@ -1,0 +1,27 @@
+{
+"status": "FAIL",
+"deterministic_status": "FAIL",
+"confirmed_deterministic_violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": "0 for replay already filtered by warm-up",
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "normalized.json sets warmup_duration to 10.0. workload.json sets warmup_seconds to 10.0 and excluded_requests to 2, confirming that warm-up requests were already excluded from the replay. normalized_validation_report.json reports the same TIME-009 violation."
+}
+],
+"additional_violations": [],
+"disagreements": [],
+"violations": [
+{
+"rule_id": "TIME-009",
+"path": "warmup_duration",
+"expected": "0 for replay already filtered by warm-up",
+"actual": 10.0,
+"severity": "blocker",
+"evidence": "normalized.json sets warmup_duration to 10.0. workload.json sets warmup_seconds to 10.0 and excluded_requests to 2, confirming that warm-up requests were already excluded from the replay. normalized_validation_report.json reports the same TIME-009 violation."
+}
+],
+"warnings": []
+}

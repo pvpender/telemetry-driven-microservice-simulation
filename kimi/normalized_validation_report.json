@@ -1,0 +1,15 @@
+{
+  "status": "FAIL",
+  "summary": {
+    "checks": 2104,
+    "errors": 1
+  },
+  "violations": [
+    {
+      "rule_id": "TIME-009",
+      "path": "warmup_duration",
+      "expected": "0 for replay already filtered by warm-up",
+      "actual": 10.0
+    }
+  ]
+}
