@@ -5,5 +5,7 @@ title: "Telemetry-Driven LLM-Assisted Synthesis and Verification of Microservice
 authors:
   - family-names: Moiseev
     given-names: Nikolai
+    orcid: https://orcid.org/0009-0000-7750-3173
 repository-code: "https://github.com/pvpender/telemetry-driven-microservice-simulation"
 license: MIT
+date-released: 2026-12-17
