@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Telemetry-Driven LLM-Assisted Synthesis and Verification of Microservice Simulation Models"
+authors:
+  - family-names: Moiseev
+    given-names: Nikolai
+repository-code: "https://github.com/pvpender/telemetry-driven-microservice-simulation"
+license: MIT
